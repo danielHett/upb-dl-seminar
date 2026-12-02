@@ -37,7 +37,7 @@
 \newcommand{\interdomain}{\Delta^{\interpretation{}}}
 \newcommand{\interfunc}[1]{{#1}^{\interpretation{}}}
 \newcommand{\subsumes}[2]{#1 \sqsubseteq_{\TBox} #2 }
-\newcommand{\lcs}[2]{\text{lcs}_{\TBox}(#1, #2)}
+\newcommand{\LCS}[2]{\text{LCS}_{\TBox}(#1, #2)}
 \newcommand{\subconcept}[1]{\textsc{sub}(#1)}
 \newcommand{\canonical}[2]{\interpretation_{#1, #2}}
 \newcommand{\simulates}[4]{(#1, #2) \lesssim (#3, #4) }
@@ -64,34 +64,27 @@
 \label{sec:introduction}
 
 \begin{itemize}
-    \item \textbf{What are Description Logics? What is \EL{} and what is it used for?} 
-    Before going into the \textit{least common subsumer} and describing what it is useful 
-    for, it makes sense to briefly cover what DL is and it's areas of application. The 
-    original paper cites % TODO add citations. 
-    \item \textbf{What is a reasoning service?} Introduce subsumption checking as a typical 
-    reasoning service and give a brief example of what subsumption checking does. 
-    \item \textbf{Motivation for the \textit{least common subsumer} (lcs)}. 
+    \item \textbf{What are Description Logics?} A very brief overview of what DLs are. 
+    \item \textbf{Where do we see DLs used?} Good place to also introduce $\mathcal{EL}$. 
+    \item \textbf{Motivation for the \textit{least common subsumer} (LCS)}. 
     \cite{DBLP:conf/ijcai/BaaderKM99} describes the ``bottom-up'' approach of building a 
-    knowledge base (which uses lcs). Can use this as a motivation for this paper. 
-    \item \textbf{What is the lcs?} Provide a high-level definition of the lcs. 
-    \item \textbf{Introduce a running example.} I'll use the two TBoxes \(\mathcal{T}_1\) and 
-    \(\mathcal{T}_2\) from the original paper. To show that the lcs doesn't have to exist, 
-    can highlight that there is no lcs of Penicillin and Carbapenem for for \(\mathcal{T}_1\) 
-    (and show why there can't be) and mention what the lcs would be for \(\mathcal{T}_2\).
+    knowledge base (which uses LCS). Can use this as a motivation for this paper. 
+    \item \textbf{What is the LCS?} Provide an example (\(\mathcal{T}_1\) and \(\mathcal{T}_2\)) which can also be used later in the paper which shows what the LCS is.
+    \item \textbf{State the goal of the paper.}
 \end{itemize}
 
 \subsection{Contributions}
     The contribution of this report will be an example (which isn't to be found in the 
-    original report) of the step-by-step computation the lcs of two concepts w.r.t 
+    original report) of the step-by-step computation the LCS of two concepts w.r.t 
     \(\mathcal{T}_2\) via the decision procedure outlined in Theorem 18.
 
 
 \subsection{Related Work}
         \begin{itemize}
-            \item Other papers that attempt to compute lcs are \cite{DBLP:conf/ecai/LutzPW10}, 
-            which introduces an extenstion of \EL{} in which the lcs always exists and 
+            \item Other papers that attempt to compute LCS are \cite{DBLP:conf/ecai/LutzPW10}, 
+            which introduces an extenstion of \EL{} in which the LCS always exists and 
             \cite{DBLP:journals/japll/BaaderST07} and \cite{DBLP:conf/esws/PenalozaT11}, 
-            which devise algorithms for \textit{approximating} the lcs up to some \textit{k}. 
+            which devise algorithms for \textit{approximating} the LCS up to some \textit{k}. 
             \item \textcolor{red}{Find papers that reference \cite{DBLP:conf/ijcai/ZarriessT13}.}
             % TODO find other papers that references this paper for the Related Work section. 
         \end{itemize}
@@ -112,11 +105,11 @@
     
     \begin{itemize}
         \item \textit{Briefly} describe subsumption and introduce notation ($\TBox \models C \sqsubseteq D$). 
-        \item How is $\lcs{C}{D}$ formally defined? Use definition 1 from the paper. 
+        \item How is $\LCS{C}{D}$ formally defined? Use definition 1 from the paper. 
         \item What is a common subsumer? Important to clarify that there is a set 
-        of common subsumers, but only one unique lcs. Can use $\TBox_2$ to
+        of common subsumers, but only one unique LCS. Can use $\TBox_2$ to
         illustrate this.  
-        \item What is the k-$\lcs{C}{D}$? For this, need to formally define role-depth (can use definition from \cite{Baader_Horrocks_Lutz_Sattler_2017}). 
+        \item What is the k-$\LCS{C}{D}$? For this, need to formally define role-depth (can use definition from \cite{Baader_Horrocks_Lutz_Sattler_2017}). 
     \end{itemize}
 
 \subsection{Canonical Models}
@@ -172,24 +165,24 @@
 \subsection{Characterization of the LCS}
 
     \begin{itemize}
-        \item Characterizing the lcs involves defining a set of possible candidates that we know how to derive. Can use Lemma 10
+        \item Characterizing the LCS involves defining a set of possible candidates that we know how to derive. Can use Lemma 10
         from the original paper in this report to show that the k-characteristic concept of the product model 
         $\canonical{C}{\TBox} \times \canonical{D}{\TBox}$ always gives us a concept belonging to the set $\textsc{cs}_{\TBox}(C, D)$, and furthermore,
-        that this concept is the k-$\lcs{C}{D}$. 
+        that this concept is the k-$\LCS{C}{D}$. 
         \item As an example, can use the previously computed product models $\canonical{P}{\TBox_1} \times \canonical{C}{\TBox_1}$ 
-        and $\canonical{P}{\TBox_2} \times \canonical{C}{\TBox_2}$ to derive lcs candidates. 
-        \item Can introduce Corollary 11 as a sort of ``naive'' approach to computing the lcs. It is 
+        and $\canonical{P}{\TBox_2} \times \canonical{C}{\TBox_2}$ to derive LCS candidates. 
+        \item Can introduce Corollary 11 as a sort of ``naive'' approach to computing the LCS. It is 
         sound and complete, but can't be a decision procedure because it may never terminate. Nonetheless 
         a way of applying the results from Lemma 10. 
-        \item \textbf{Testing whether a concept is the $\lcs{C}{D}$.} Can introduce Lemma 12, characterizes the lcs 
+        \item \textbf{Testing whether a concept is the $\LCS{C}{D}$.} Can introduce Lemma 12, characterizes the LCS 
         as a concept $E$, whose canonical model $\canonical{\TBox}{E}$ simulates $\canonical{C}{\TBox} \times \canonical{D}{\TBox}$.
         This gives us a way to test a concept. 
-        \item Can introduce Corollary 14. Somewhat similar to Corollary 11, in that is describes an algorithm for finding the lcs. 
+        \item Can introduce Corollary 14. Somewhat similar to Corollary 11, in that is describes an algorithm for finding the LCS. 
         But instead of trying to find some $k$ s.t. for all $l$ the $k$-characteristic concept is subsumed by the $l$-characteristic 
-        concept, Corollary 14 frames finding the lcs as finding some $k$ s.t. the canonical model of the $k$-characteristic concept
+        concept, Corollary 14 frames finding the LCS as finding some $k$ s.t. the canonical model of the $k$-characteristic concept
         simulates the product model $\canonical{C}{\TBox} \times \canonical{D}{\TBox}$. It's important to stress that this still isn't 
-        a decision procedure for computing the lcs (if the lcs doesn't exist this will never terminate). But, can explain that deciding
-        a bound for $k$ (i.e. if $\lcs{C}{}D$ exists, then $k$ must be bounded by $x$) can allow us to turn this corollary into a decision
+        a decision procedure for computing the LCS (if the LCS doesn't exist this will never terminate). But, can explain that deciding
+        a bound for $k$ (i.e. if $\LCS{C}{}D$ exists, then $k$ must be bounded by $x$) can allow us to turn this corollary into a decision
         procedure. 
     \end{itemize}
 
@@ -203,16 +196,16 @@
         \item Lemma 15 describes important properties of $\extendedtree$, namely, that it itself is a model of $\TBox$ and is 
         simulation equivalent to $\kcharproduct$.
         \item \textcolor{purple}{\textbf{Sufficient conditions.} Before getting to a bound for $k$ (and thereby a decision procedure), the paper talks about sufficient conditions 
-        for deciding if the lcs exists. \textbf{This doesn't directly have anything to do with the bound $k$, so I will only include this if there is space.}
-        Corollary 16 gives sufficient conditions for the existence of the lcs. Would be good to show 
-        why this is \textit{not} a necessary condition for the lcs (via an example). The paper claims that Lemma 15 allows us to determine 
-        the lack of an lcs (if product model only has asynchronous cycles). Could give a more explicit explaination as to why this is the case.}
+        for deciding if the LCS exists. \textbf{This doesn't directly have anything to do with the bound $k$, so I will only include this if there is space.}
+        Corollary 16 gives sufficient conditions for the existence of the LCS. Would be good to show 
+        why this is \textit{not} a necessary condition for the LCS (via an example). The paper claims that Lemma 15 allows us to determine 
+        the lack of an LCS (if product model only has asynchronous cycles). Could give a more explicit explaination as to why this is the case.}
         \item \textbf{Bound on $k$.} Lemma 17 is what gives us a concrete bound of the size of $k$. Go over the proof from the paper. 
     \end{itemize}
 \subsection{Decision Procedure for Computing the LCS}
     \begin{itemize}
         \item Define the decision procedure using Theorem 18 (and its corresponding proof) from the original paper.
-        \item \textbf{My contribution.} Provide a full example of computing the $\lcs{P}{C}$, where $\TBox = \TBox_2$. 
+        \item \textbf{My contribution.} Provide a full example of computing the $\LCS{P}{C}$, where $\TBox = \TBox_2$. 
     \end{itemize}
 
 
@@ -222,7 +215,7 @@
         \item Restate results from my report. 
         \item \textbf{Idea for future work.} While trying to determine what my own contribution would be, 
         I was not able to find an implementation of the decision procedure described. Closest is an implementation for 
-        computing the approximation of the lcs called \textsc{gel} \cite{gel}, based on \cite{DBLP:conf/esws/PenalozaT11}. Future 
+        computing the approximation of the LCS called \textsc{gel} \cite{gel}, based on \cite{DBLP:conf/esws/PenalozaT11}. Future 
         work might involve a concrete implementation.  
     \end{itemize}
 
