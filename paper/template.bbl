@@ -1,9 +1,14 @@
-\begin{thebibliography}{1}
+\begin{thebibliography}{10}
 
-\bibitem{Baader_Horrocks_Lutz_Sattler_2017}
-Franz Baader, Ian Horrocks, Carsten Lutz, and Uli Sattler.
-\newblock {\em An Introduction to Description Logic}.
-\newblock Cambridge University Press, 2017.
+\bibitem{BaaLutSun-IJCAR-06}
+F.~{Baader}, C.~{Lutz}, and B.~{Suntisrivaraporn}.
+\newblock {\textsf{CEL}}---a polynomial-time reasoner for life science ontologies.
+\newblock In U.~{Furbach} and N.~{Shankar}, editors, {\em Proceedings of the 3rd International Joint Conference on Automated Reasoning ({IJCAR'06})}, volume 4130 of {\em Lecture Notes in Artificial Intelligence}, pages 287--291. Springer-Verlag, 2006.
+
+\bibitem{1642293.1642351}
+Franz Baader, Sebastian Brandt, and Carsten Lutz.
+\newblock Pushing the el envelope.
+\newblock In {\em Proceedings of the 19th International Joint Conference on Artificial Intelligence}, IJCAI'05, pages 364--369, San Francisco, CA, USA, 2005. Morgan Kaufmann Publishers Inc.
 
 \bibitem{DBLP:conf/ijcai/BaaderKM99}
 Franz Baader, Ralf K{\"{u}}sters, and Ralf Molitor.
@@ -11,22 +16,30 @@ Franz Baader, Ralf K{\"{u}}sters, and Ralf Molitor.
 \newblock In Thomas Dean, editor, {\em Proceedings of the Sixteenth International Joint Conference on Artificial Intelligence, {IJCAI} 99, Stockholm, Sweden, July 31 - August 6, 1999. 2 Volumes, 1450 pages}, pages 96--103. Morgan Kaufmann, 1999.
 \newblock URL: \url{http://ijcai.org/Proceedings/99-1/Papers/015.pdf}.
 
+\bibitem{Baader2008PushingTE}
+Franz Baader, Carsten Lutz, and Sebastian Brandt.
+\newblock Pushing the el envelope further.
+\newblock In {\em OWL: Experiences and Directions}, 2008.
+\newblock URL: \url{https://api.semanticscholar.org/CorpusID:9832581}.
+
 \bibitem{DBLP:journals/japll/BaaderST07}
 Franz Baader, Baris Sertkaya, and Anni{-}Yasmin Turhan.
 \newblock Computing the least common subsumer w.r.t. a background terminology.
 \newblock {\em J. Appl. Log.}, 5(3):392--420, 2007.
 \newblock URL: \url{https://doi.org/10.1016/j.jal.2006.03.002}, \href {https://doi.org/10.1016/J.JAL.2006.03.002} {\path{doi:10.1016/J.JAL.2006.03.002}}.
 
-\bibitem{gel}
-Andreas Ecke and Julian Mendez.
-\newblock Gel (generalizations for the el family).
-\newblock URL: \url{https://github.com/julianmendez/gel}.
+\bibitem{GRAU2008309}
+Bernardo~Cuenca Grau, Ian Horrocks, Boris Motik, Bijan Parsia, Peter Patel-Schneider, and Ulrike Sattler.
+\newblock Owl 2: The next step for owl.
+\newblock {\em Journal of Web Semantics}, 6(4):309--322, 2008.
+\newblock Semantic Web Challenge 2006/2007.
+\newblock URL: \url{https://www.sciencedirect.com/science/article/pii/S1570826808000413}, \href {https://doi.org/10.1016/j.websem.2008.05.001} {\path{doi:10.1016/j.websem.2008.05.001}}.
 
-\bibitem{DBLP:conf/ecai/LutzPW10}
+\bibitem{Lutz2010EnrichingEW}
 Carsten Lutz, Robert Piro, and Frank Wolter.
-\newblock Enriching [escr ][lscr ]-concepts with greatest fixpoints.
-\newblock In Helder Coelho, Rudi Studer, and Michael~J. Wooldridge, editors, {\em {ECAI} 2010 - 19th European Conference on Artificial Intelligence, Lisbon, Portugal, August 16-20, 2010, Proceedings}, volume 215 of {\em Frontiers in Artificial Intelligence and Applications}, pages 41--46. {IOS} Press, 2010.
-\newblock URL: \url{http://www.booksonline.iospress.nl/Content/View.aspx?piid=17711}.
+\newblock Enriching el-concepts with greatest fixpoints.
+\newblock In {\em European Conference on Artificial Intelligence}, 2010.
+\newblock URL: \url{https://api.semanticscholar.org/CorpusID:7474389}.
 
 \bibitem{technology2013most}
 Theoretical Computer Science Dresden~University of~Technology, Benjamin Zarrieß, Anni-Yasmin Turhan, and Theoretical Computer Science Dresden~University of~Technology.
