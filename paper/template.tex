@@ -75,8 +75,7 @@ Domain knowledge is modeled by a \textit{knowledge base} (KB), which is
 separated into a terminological part (called the ``TBox'')
 and an assertional part (the ``ABox''). The former represents the
 structure of the domain, or the schema, whereas the latter
-describes actual data.
-
+describes actual data.\\\\
 One place where DLs find application is in the is the OWL 2 Web
 Ontology Language, whose semantics are based off of the DL
 $\mathcal{SROIQ}$ \cite{GRAU2008309}. There are many different
@@ -87,8 +86,7 @@ different tasks. One profile is known as OWL 2 EL, which corresponds
 to $\mathcal{EL}++$ \cite{1642293.1642351, Baader2008PushingTE}.
 This profile is in used in practice to model many different domains,
 some examples from the literature include \textsc{snomed} and the
-Gene Ontology (\textsc{go}) \cite{BaaLutSun-IJCAR-06}.
-
+Gene Ontology (\textsc{go}) \cite{BaaLutSun-IJCAR-06}.\\\\
 Going off of the medical ontology example, we might imagine that a
 pharmaceutical company wishes to model their different product
 offerings by designing their own KB using $\mathcal{EL}$.
@@ -104,8 +102,7 @@ The next step would then be to instantiate different products:
 of being able to kill \textsc{Bacteria}. This method of building a
 KB by first manually constructing concept definitions and then defining
 individuals using these concepts is known as the ``top-down'' approach
-\cite{DBLP:conf/ijcai/BaaderKM99}.
-
+\cite{DBLP:conf/ijcai/BaaderKM99}.\\\\
 Another way of designing a KB is known as the ``bottom-up'' method
 \cite{DBLP:conf/ijcai/BaaderKM99}, which, like the name suggests,
 starts with concrete data in order to build up concept description for an
@@ -117,22 +114,22 @@ could start by creating a few typical individuals, illustrated in
 \ref{fig:typical-examples}. The next step involves creating a
 generalized concept which fits the provided individuals. To do this,
 one must compute the \textit{most specific concept} (MSC) of each
-individual, and then find the \textit{least common subsumer} (LCS) of these
+individual, and then find the \textit{least common subsumer}
+(\textsc{LCS}) of these
 concepts. The MSC of an individual is a \textit{most specific}
-concept description which the individual belongs to. The LCS is
+concept description which the individual belongs to. The \textsc{LCS} is
 computed over concept descriptions $C_1$ and $C_2$, and it the
 \textit{most specific}
 concept description subsuming both $C_1$ and $C_2$. In our example,
 the MSC of \textsf{p} and \textsf{c} are
 $\exists{\textsc{kills}}.(\textsc{Bacteria} \sqcap
 \textsc{S-aureus})$ and $\exists{\textsc{kills}}.(\textsc{Bacteria}
-\sqcap \textsc{E-coli})$ respectively. The LCS of these two concepts
+\sqcap \textsc{E-coli})$ respectively. The \textsc{LCS} of these two concepts
 is $\exists{\textsc{kills}}.\textsc{Bacteria}$, which can then be
-used to define \textsc{Antibiotic}.
-
-Taking a closer look at the LCS, we borrow another example
+used to define \textsc{Antibiotic}.\\\\
+Taking a closer look at the \textsc{LCS}, we borrow another example
 from Zarrieß and Turhan \cite{DBLP:conf/ijcai/ZarriessT13}
-demonstrating the LCS need not exist. We
+demonstrating the \textsc{LCS} need not exist. We
 consider the following statements for an $\mathcal{EL}$-TBox:
 \begin{align*}
   &\textsc{Penicillin} \sqsubseteq \textsc{Antibiotic} \sqcap
@@ -144,7 +141,7 @@ consider the following statements for an $\mathcal{EL}$-TBox:
   &\textsc{E-coli} \sqsubseteq \textsc{Bacterium} \sqcap
   \exists{\textsc{resistantMutant}}.\textsc{Carbapenem}
 \end{align*}
-If we try to compute the LCS of concepts \textsc{Penicillin} and
+If we try to compute the \textsc{LCS} of concepts \textsc{Penicillin} and
 \textsc{Carbapenem}, we notice something interesting. We take the
 following subsumption chains:
 \begin{align*}
@@ -172,12 +169,11 @@ in an (infinite) concept description $\textsc{A} \sqcap
 \exists{\textsc{r}}.(...)\big)$ which subsumes both
 \textsc{Penicillin} and \textsc{Carbapenem}. Because this concept is
 more specific than \textsc{Antibiotic}, we can rule out
-\textsc{Antibiotic} as the LCS. But, this concept
+\textsc{Antibiotic} as the \textsc{LCS}. But, this concept
 can't be expressed finitely, meaning it also can't be our answer.
-This leaves us with no LCS for
-\textsc{Penicillin} and \textsc{Carbapenem} w.r.t this TBox.
-
-With a few modifications to the TBox we can construct an LCS for the
+This leaves us with no \textsc{LCS} for
+\textsc{Penicillin} and \textsc{Carbapenem} w.r.t this TBox.\\\\
+With a few modifications to the TBox we can construct an \textsc{LCS} for the
 two concepts. We add the following GCIs to the TBox:
 \begin{align*}
   &\textsc{Antibiotic} \sqsubseteq \exists{\textsc{kills}}.\textsc{Bacterium},\\
@@ -185,17 +181,17 @@ two concepts. We add the following GCIs to the TBox:
   \exists{\textsc{resistsMutant}}.\textsc{Antibiotic}
 \end{align*}
 It should be clear that by adding these two axioms,
-\textsc{Antibiotic} becomes the LCS of \textsc{Penicillin}
-and \textsc{Carbapenem}.
-
+\textsc{Antibiotic} becomes the \textsc{LCS} of \textsc{Penicillin}
+and \textsc{Carbapenem}.\\\\
 In this paper we focus on the problem of deciding the existence of
-the LCS w.r.t to a general $\mathcal{EL}$-TBox, and if it does exist,
+the \textsc{LCS} w.r.t to a general $\mathcal{EL}$-TBox, and if it does exist,
 how to compute it. To do this, we look at the results from the
 paper by Zarrieß and Turhan, which devises necessary
-and sufficient conditions for the LCS by showing its size
+and sufficient conditions for the \textsc{LCS} by showing its size
 must by polynomially bouded by the size of the input TBox. The paper
-also comes up with a decision procedure for the LCS's existence and a
-method for computing the concept description of the LCS, given that it exists.
+also comes up with a decision procedure for the \textsc{LCS}'s existence and a
+method for computing the concept description of the \textsc{LCS},
+given that it exists.
 In this work we reference both the conference paper
 \cite{DBLP:conf/ijcai/ZarriessT13} and the full
 report \cite{technology2013most}.
@@ -237,21 +233,79 @@ report \cite{technology2013most}.
 
 \subsection{Contributions}
 The contribution of this report is an original example detailing the
-step-by-step computation the lcs of two concepts w.r.t
+step-by-step computation the \textsc{LCS} of two concepts w.r.t
 an $\mathcal{EL}$-TBox via the decision procedure outlined in Theorem
 18 of the paper.
 
 \subsection{Related Work}
-Other papers have addressed computing the LCS.
-\cite{Lutz2010EnrichingEW} finds that the LCS always exists w.r.t
+Other papers have addressed computing the \textsc{LCS}.
+\cite{Lutz2010EnrichingEW} finds that the \textsc{LCS} always exists w.r.t
 $\mathcal{EL^\nu}$, an extension of $\mathcal{EL}$ with greatest
-fix-points, and that the LCS can be computed in polynomial time.
+fix-points, and that the \textsc{LCS} can be computed in polynomial time.
 \cite{DBLP:journals/japll/BaaderST07, DBLP:conf/esws/PenalozaT11}
-develop approximative algorithms for computing the LCS up to some
+develop approximative algorithms for computing the \textsc{LCS} up to some
 $k$, which bounds the depth of the existential quantifier. Because the
-LCS doesn't need to exist, these algorithms can only guarantee
-a common subsumer. \textcolor{red}{Still need to find papers that reference
-\cite{DBLP:conf/ijcai/ZarriessT13}.}
+\textsc{LCS} doesn't need to exist, these algorithms can only guarantee
+a common subsumer.
+
+\begin{itemize}
+  \item This
+\end{itemize}
+
+\section{Preliminaries}
+\subsection{$\mathcal{EL}$ and the Least Common Subsumer}
+Let $\textsc{N}_C$ and $\textsc{N}_R$ be sets of concept and role
+names, respectively. Now let $A, A^\prime \in \textsc{N}_C$ and $r
+\in \textsc{N}_R$. $\mathcal{EL}$ allows for building concept descriptions
+according to the following rules:\\\\
+\centerline{$C := \top \mid A \mid \exists{r}.C \mid A \sqcap A^\prime$}\\\\
+$\mathcal{EL}$ also allows for general concept inclusions (GCIs) of the form $C
+\sqsubseteq D$, where $C$,$D$ are arbitrary $\mathcal{EL}$ concept
+descriptions. A TBox is a set of such GCIs. For an interpretation
+$\mathcal{I}$ to be a model of a TBox $\TBox$, it must satisfy
+$C^\interpretation \subseteq D^\interpretation$ for every $C
+\sqsubseteq D \in \TBox$.\\\\
+The definition of the \textsc{LCS} depends on another reasoning task,
+\textit{subsumption}. Given a TBox $\TBox$ and two $\mathcal{EL}$
+concepts $C,D$,
+we write $C \sqsubseteq_{\TBox} D$ to say that $C$ is \textit{subsumed
+by} $D$, or that $C$ is
+\textit{more specific} than
+$D$. This holds if, for every model $\interpretation$ of $\TBox$,
+$C^\interpretation \subseteq D^\interpretation$. With subsumption defined,
+we can now present the definition of the \textit{least common subsumer}.
+\begin{definition}
+  \label{def:lcs}
+  Let $C$,$D$ be concepts of a TBox $\TBox$. The concept
+  $E = \textsc{lcs}_{\TBox}(C, D)$ is the \textsc{LCS} of $C,D$ w.r.t $\TBox$
+  if the properties
+  \addtolength{\leftmargini}{1.5em}
+  \begin{enumerate}
+    \item $E \sqsubseteq_{\TBox} C$ and $E \sqsubseteq_{\TBox} D$
+    \item For any $F$ s.t. $F \sqsubseteq_{\TBox} C$ and $F
+      \sqsubseteq_{\TBox} D$, it holds that $E \sqsubseteq_{\TBox} F$
+  \end{enumerate}
+  are fulfilled. A concept that only satisfies the first condition is
+  called a common subsumer.
+\end{definition}
+It should be clear from the definition that the \textsc{LCS} is unique up to
+equivalence. It also shouldn't be hard to see that there can be
+multiple common subsumers. Take for example the second TBox from the
+\ref{sec:introduction}. Here we see that both \textsc{Antibiotic} and
+$\textsc{Antibiotic} \sqcap
+\exists{\textsc{kills}}.\textsc{Bacteria}$ are common subsumers of concepts
+\textsc{Penicillin}
+and \textsc{Carbapenem}. Therefore if $F$ is a common subsumer, we
+write $F \in \textsc{cs}_{\TBox}(C, D)$.\\\\
+Another concept which will be of importance is the \textit{role-depth
+bounded} \textsc{LCS} of $C,D$ w.r.t $\TBox$ (k-$\lcs{C}{D}$). We
+first define the role depth of a concept description $C$, $\textsc{rd}(C)$
+as the maximal existential quantifier nesting depth. If we let $C = D
+\sqcap \exists{r}.D \sqcap \exists{r}.\exists{r}.D$, then
+$\textsc{rd}(C) = 2$. Using this, we can define k-$\lcs{C}{D}$ by modifying
+Definition \ref{def:lcs} to only allow for concepts $E,F$ s.t.
+$\textsc{rd}(E), \textsc{rd}(F) \leq k$.
+
 %%
 %% Bibliography
 %%
