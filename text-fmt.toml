@@ -1,0 +1,6 @@
+wrap = true
+wraplen = 80
+wrapmin = 70
+tabsize = 2
+tabchar = "space"
+format-tables = false
