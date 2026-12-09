@@ -5,6 +5,12 @@ F.~{Baader}, C.~{Lutz}, and B.~{Suntisrivaraporn}.
 \newblock {\textsf{CEL}}---a polynomial-time reasoner for life science ontologies.
 \newblock In U.~{Furbach} and N.~{Shankar}, editors, {\em Proceedings of the 3rd International Joint Conference on Automated Reasoning ({IJCAR'06})}, volume 4130 of {\em Lecture Notes in Artificial Intelligence}, pages 287--291. Springer-Verlag, 2006.
 
+\bibitem{DBLP:conf/ijcai/Baader03}
+Franz Baader.
+\newblock Least common subsumers and most specific concepts in a description logic with existential restrictions and terminological cycles.
+\newblock In Georg Gottlob and Toby Walsh, editors, {\em IJCAI-03, Proceedings of the Eighteenth International Joint Conference on Artificial Intelligence, Acapulco, Mexico, August 9-15, 2003}, pages 319--324. Morgan Kaufmann, 2003.
+\newblock URL: \url{http://ijcai.org/Proceedings/03/Papers/047.pdf}.
+
 \bibitem{1642293.1642351}
 Franz Baader, Sebastian Brandt, and Carsten Lutz.
 \newblock Pushing the el envelope.
@@ -35,11 +41,23 @@ Bernardo~Cuenca Grau, Ian Horrocks, Boris Motik, Bijan Parsia, Peter Patel-Schne
 \newblock Semantic Web Challenge 2006/2007.
 \newblock URL: \url{https://www.sciencedirect.com/science/article/pii/S1570826808000413}, \href {https://doi.org/10.1016/j.websem.2008.05.001} {\path{doi:10.1016/j.websem.2008.05.001}}.
 
+\bibitem{DBLP:conf/aaai/JungLW20}
+Jean~Christoph Jung, Carsten Lutz, and Frank Wolter.
+\newblock Least general generalizations in description logic: Verification and existence.
+\newblock In {\em The Thirty-Fourth {AAAI} Conference on Artificial Intelligence, {AAAI} 2020, The Thirty-Second Innovative Applications of Artificial Intelligence Conference, {IAAI} 2020, The Tenth {AAAI} Symposium on Educational Advances in Artificial Intelligence, {EAAI} 2020, New York, NY, USA, February 7-12, 2020}, pages 2854--2861. {AAAI} Press, 2020.
+\newblock URL: \url{https://doi.org/10.1609/aaai.v34i03.5675}, \href {https://doi.org/10.1609/AAAI.V34I03.5675} {\path{doi:10.1609/AAAI.V34I03.5675}}.
+
 \bibitem{Lutz2010EnrichingEW}
 Carsten Lutz, Robert Piro, and Frank Wolter.
 \newblock Enriching el-concepts with greatest fixpoints.
 \newblock In {\em European Conference on Artificial Intelligence}, 2010.
 \newblock URL: \url{https://api.semanticscholar.org/CorpusID:7474389}.
+
+\bibitem{DBLP:journals/jsc/LutzW10}
+Carsten Lutz and Frank Wolter.
+\newblock Deciding inseparability and conservative extensions in the description logic {EL}.
+\newblock {\em J. Symb. Comput.}, 45(2):194--228, 2010.
+\newblock URL: \url{https://doi.org/10.1016/j.jsc.2008.10.007}, \href {https://doi.org/10.1016/J.JSC.2008.10.007} {\path{doi:10.1016/J.JSC.2008.10.007}}.
 
 \bibitem{technology2013most}
 Theoretical Computer Science Dresden~University of~Technology, Benjamin Zarrieß, Anni-Yasmin Turhan, and Theoretical Computer Science Dresden~University of~Technology.
@@ -52,6 +70,12 @@ Rafael Pe{\~{n}}aloza and Anni{-}Yasmin Turhan.
 \newblock A practical approach for computing generalization inferences in \emph{EL}{\textbackslash}mathcal\{EL\}.
 \newblock In Grigoris Antoniou, Marko Grobelnik, Elena Simperl, Bijan Parsia, Dimitris Plexousakis, Pieter~De Leenheer, and Jeff~Z. Pan, editors, {\em The Semantic Web: Research and Applications - 8th Extended Semantic Web Conference, {ESWC} 2011, Heraklion, Crete, Greece, May 29-June 2, 2011, Proceedings, Part {I}}, volume 6643 of {\em Lecture Notes in Computer Science}, pages 410--423. Springer, 2011.
 \newblock \href {https://doi.org/10.1007/978-3-642-21034-1\_28} {\path{doi:10.1007/978-3-642-21034-1\_28}}.
+
+\bibitem{DBLP:conf/dlog/TurhanZ13}
+Anni{-}Yasmin Turhan and Benjamin Zarrie{\ss}.
+\newblock Computing the lcs w.r.t. general el+-tboxes.
+\newblock In Thomas Eiter, Birte Glimm, Yevgeny Kazakov, and Markus Kr{\"{o}}tzsch, editors, {\em Informal Proceedings of the 26th International Workshop on Description Logics, Ulm, Germany, July 23 - 26, 2013}, volume 1014 of {\em {CEUR} Workshop Proceedings}, pages 477--488. CEUR-WS.org, 2013.
+\newblock URL: \url{https://ceur-ws.org/Vol-1014/paper\_26.pdf}.
 
 \bibitem{DBLP:conf/ijcai/ZarriessT13}
 Benjamin Zarrie{\ss} and Anni{-}Yasmin Turhan.

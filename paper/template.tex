@@ -35,10 +35,13 @@ Germany}{dhetti2@campus.uni-paderborn.de}{}{}
 % My shortcuts :)
 \newcommand{\EL}{{\(\mathcal{EL}\)}}
 \newcommand{\interpretation}{\mathcal{I}}
+\newcommand{\intercanon}[2]{\interpretation_{#1, #2}}
+\newcommand{\intercanondef}{\intercanon{C}{\TBox}}
 \newcommand{\I}{\mathcal{I}}
 \newcommand{\J}{\mathcal{J}}
 \newcommand{\TBox}{\mathcal{T}}
-\newcommand{\interdomain}{\Delta^{\interpretation{}}}
+\newcommand{\interdomain}[1]{\Delta^{#1}}
+\newcommand{\interdomaindef}{\interdomain{\interpretation}}
 \newcommand{\interfunc}[1]{{#1}^{\interpretation{}}}
 \newcommand{\subsumes}[2]{#1 \sqsubseteq_{\TBox} #2 }
 \newcommand{\lcs}[2]{\text{lcs}_{\TBox}(#1, #2)}
@@ -54,6 +57,8 @@ Germany}{dhetti2@campus.uni-paderborn.de}{}{}
 \newcommand{\kcharproduct}{\kchar{k}{\productmodel}{(d_C, d_D)}}
 \newcommand{\extendedtree}{\hat{\mathcal{J}}^{k}_{(d_C, d_D)}}
 
+\newcommand{\commonsub}[3]{\text{cs}_{#1}(#2, #3)}
+\newcommand{\commonsubdef}{\commonsub{\TBox}{C}{D}}
 \begin{document}
 
 \maketitle
@@ -72,8 +77,8 @@ represent application domains (via concept \textit{descriptions})
 and, due to their semantics, are
 able to \textit{logically} reason about such domains.
 Domain knowledge is modeled by a \textit{knowledge base} (KB), which is
-separated into a terminological part (called the ``TBox'')
-and an assertional part (the ``ABox''). The former represents the
+separated into a terminological part, the \emph{TBox},
+and an assertional part, the \emph{ABox}. The former represents the
 structure of the domain, or the schema, whereas the latter
 describes actual data.\\\\
 One place where DLs find application is in the is the OWL 2 Web
@@ -83,7 +88,7 @@ profiles (also known as \textit{fragments})
 of OWL 2, which allow for different levels of expressivity and
 reasoning power. These profiles are also better suited for
 different tasks. One profile is known as OWL 2 EL, which corresponds
-to $\mathcal{EL}++$ \cite{1642293.1642351, Baader2008PushingTE}.
+to $\mathcal{EL}^{++}$ \cite{1642293.1642351, Baader2008PushingTE}.
 This profile is in used in practice to model many different domains,
 some examples from the literature include \textsc{snomed} and the
 Gene Ontology (\textsc{go}) \cite{BaaLutSun-IJCAR-06}.\\\\
@@ -91,8 +96,9 @@ Going off of the medical ontology example, we might imagine that a
 pharmaceutical company wishes to model their different product
 offerings by designing their own KB using $\mathcal{EL}$.
 They may start by defining an ontology of different technical terms:
-$\textsc{Penicillin} \sqcap \textsc{Doxycycline} \sqsubseteq
-\textsc{Antibiotic}$ and $\textsc{Antibiotic} \sqsubseteq
+$\textsc{Penicillin} \sqsubseteq
+\textsc{Antibiotic}$, $\textsc{Doxycycline} \sqsubseteq
+\textsc{Antibiotic}$, and $\textsc{Antibiotic} \sqsubseteq
 \exists{\textsc{kills}}.\textsc{Bacteria}$. With this ontology, new,
 implicit facts can be \textit{entailed}. For example, it can be
 concluded that \textsc{Penicillin} is something that kills \textsc{Bacteria}.
@@ -118,19 +124,21 @@ individual, and then find the \textit{least common subsumer}
 (\textsc{LCS}) of these
 concepts. The MSC of an individual is a \textit{most specific}
 concept description which the individual belongs to. The \textsc{LCS} is
-computed over concept descriptions $C_1$ and $C_2$, and it the
+computed over concept descriptions $C_1$ and $C_2$, and it is the
 \textit{most specific}
-concept description subsuming both $C_1$ and $C_2$. In our example,
-the MSC of \textsf{p} and \textsf{c} are
+concept description subsuming both $C_1$ and $C_2$. In
+\cref{fig:typical-examples},
+the MSCs of \textsf{p} and \textsf{c} are
 $\exists{\textsc{kills}}.(\textsc{Bacteria} \sqcap
 \textsc{S-aureus})$ and $\exists{\textsc{kills}}.(\textsc{Bacteria}
 \sqcap \textsc{E-coli})$ respectively. The \textsc{LCS} of these two concepts
 is $\exists{\textsc{kills}}.\textsc{Bacteria}$, which can then be
 used to define \textsc{Antibiotic}.\\\\
 Taking a closer look at the \textsc{LCS}, we borrow another example
-from Zarrieß and Turhan \cite{DBLP:conf/ijcai/ZarriessT13}
-demonstrating the \textsc{LCS} need not exist. We
-consider the following statements for an $\mathcal{EL}$-TBox:
+from Zarrieß and Turhan \cite{DBLP:conf/ijcai/ZarriessT13} which
+demonstrates that the \textsc{LCS} need not exist. We
+consider the following GCIs for an $\mathcal{EL}$-TBox, which we will
+call $\TBox_1$:
 \begin{align*}
   &\textsc{Penicillin} \sqsubseteq \textsc{Antibiotic} \sqcap
   \exists{\textsc{kills}}.\textsc{S-aureus},\\
@@ -141,37 +149,28 @@ consider the following statements for an $\mathcal{EL}$-TBox:
   &\textsc{E-coli} \sqsubseteq \textsc{Bacterium} \sqcap
   \exists{\textsc{resistantMutant}}.\textsc{Carbapenem}
 \end{align*}
-If we try to compute the \textsc{LCS} of concepts \textsc{Penicillin} and
+If we try to compute the \textsc{LCS} of \textsc{Penicillin} and
 \textsc{Carbapenem}, we notice something interesting. We take the
-following subsumption chains:
+following chain subsuming both of these concepts:
+% [1] P ⊑ A ⊓ ∃k.S ⊑ ∃k.S -- Follows from T1, axiom 1
+% [2] ∃k.S ⊑ ∃k.(B ⊓ ∃r.P) ⊑ ∃k.B -- Follows from T1, axiom 3
+% [3] P ⊑ ∃k.B -- Follows from [1] and [2].
+% Can I say that
 \begin{align*}
-  &\textsc{P} \sqsubseteq \textsc{A} \sqcap
+  &\dots \sqsubseteq A \sqcap
   \exists{\textsc{k}}.\big(\textsc{B} \sqcap
-  \exists{\textsc{r}}.(...)\big) \sqsubseteq \textsc{A} \sqcap
-  \exists{\textsc{k}}.(\textsc{B} \sqcap
-  \exists{\textsc{r}}.\textsc{P}) \sqsubseteq
-  \textsc{A} \sqcap
-  \exists{\textsc{k}}.\textsc{S} \sqsubseteq \textsc{A}\\
-  &\textsc{C} \sqsubseteq \textsc{A} \sqcap
-  \exists{\textsc{k}}.\big(\textsc{B} \sqcap
-  \exists{\textsc{r}}.(...)\big) \sqsubseteq \textsc{A} \sqcap
-  \exists{\textsc{k}}.(\textsc{B} \sqcap
-  \exists{\textsc{r}}.\textsc{C}) \sqsubseteq
-  \textsc{A} \sqcap
-  \exists{\textsc{k}}.\textsc{E} \sqsubseteq \textsc{A}
+  \exists{\textsc{r}}.(A \sqcap \exists{k}.B)\big) \sqsubseteq
+  A \sqcap \exists{\textsc{k}}.\big(\textsc{B} \sqcap
+  \exists{\textsc{r}}.A\big) \sqsubseteq A \sqcap \exists{k}.B \sqsubseteq A
 \end{align*}
-Here it is clear that \textsc{Antibiotic} is a common subsumer of
-\textsc{Penicillin} and \textsc{Carbapenem}, as it subsumes both
-concepts. Furthermore, both are subsumed by their definitions in the TBox.
-We can continue expanding both definitions as seen above, resulting
-in an (infinite) concept description $\textsc{A} \sqcap
-\exists{\textsc{k}}.\big(\textsc{B} \sqcap
-\exists{\textsc{r}}.(...)\big)$ which subsumes both
-\textsc{Penicillin} and \textsc{Carbapenem}. Because this concept is
-more specific than \textsc{Antibiotic}, we can rule out
-\textsc{Antibiotic} as the \textsc{LCS}. But, this concept
-can't be expressed finitely, meaning it also can't be our answer.
-This leaves us with no \textsc{LCS} for
+Here we see that this chain contains common subsumers of \textsc{Penicillin} and
+\textsc{Carbapenem}, such as \textsc{Antibiotic}
+and $A \sqcap \exists{k}.B$. However, as seen in example, this chain
+can be extended ad infinitum, resulting
+in an (infinite) concept description subsuming both
+\textsc{Penicillin} and \textsc{Carbapenem}. Because this concept
+can't be expressed finitely, it also can't be our answer,
+leaving us with no \textsc{lcs} for
 \textsc{Penicillin} and \textsc{Carbapenem} w.r.t this TBox.\\\\
 With a few modifications to the TBox we can construct an \textsc{LCS} for the
 two concepts. We add the following GCIs to the TBox:
@@ -238,22 +237,33 @@ an $\mathcal{EL}$-TBox via the decision procedure outlined in Theorem
 18 of the paper.
 
 \subsection{Related Work}
-Other papers have addressed computing the \textsc{LCS}.
-\cite{Lutz2010EnrichingEW} finds that the \textsc{LCS} always exists w.r.t
+In order to prove the correctness of the \textsc{lcs} decision
+procedure, the paper uses a characterization of subsumption w.r.t a
+TBox in terms of canonical models and simulations from
+\cite{DBLP:journals/jsc/LutzW10}. The paper also bases its
+construction of \textsc{lcs} candidates on work from
+\cite{DBLP:conf/ijcai/Baader03,Lutz2010EnrichingEW}. There is also
+existing work on computing the \textsc{lcs}.
+\cite{Lutz2010EnrichingEW} finds that the \textsc{lcs} always exists w.r.t
 $\mathcal{EL^\nu}$, an extension of $\mathcal{EL}$ with greatest
-fix-points, and that the \textsc{LCS} can be computed in polynomial time.
+fix-points, and that in this setting the \textsc{lcs} can be computed
+in polynomial time.
 \cite{DBLP:journals/japll/BaaderST07, DBLP:conf/esws/PenalozaT11}
 develop approximative algorithms for computing the \textsc{LCS} up to some
-$k$, which bounds the depth of the existential quantifier. Because the
-\textsc{LCS} doesn't need to exist, these algorithms can only guarantee
-a common subsumer.
-
-\begin{itemize}
-  \item This
-\end{itemize}
+$k$, which bounds the depth of the existential quantifier. \\\\
+There is also following work that builds off of this paper. The same authors go
+a step further in \cite{DBLP:conf/dlog/TurhanZ13},
+coming up with necessary and sufficient conditions for
+the existence of the \textsc{LCS} for an extension of $\mathcal{EL}$, called
+$\mathcal{EL}^+$. The results of this paper are also adapted by
+\cite{DBLP:conf/aaai/JungLW20} to prove upper and lower bounds of
+verification and existence checking for both $\mathcal{EL}$ and an
+extension $\mathcal{ELI}$.
 
 \section{Preliminaries}
+\label{sec:preliminaries}
 \subsection{$\mathcal{EL}$ and the Least Common Subsumer}
+\label{subsection:el}
 Let $\textsc{N}_C$ and $\textsc{N}_R$ be sets of concept and role
 names, respectively. Now let $A, A^\prime \in \textsc{N}_C$ and $r
 \in \textsc{N}_R$. $\mathcal{EL}$ allows for building concept descriptions
@@ -277,7 +287,8 @@ we can now present the definition of the \textit{least common subsumer}.
 \begin{definition}
   \label{def:lcs}
   Let $C$,$D$ be concepts of a TBox $\TBox$. The concept
-  $E = \textsc{lcs}_{\TBox}(C, D)$ is the \textsc{LCS} of $C,D$ w.r.t $\TBox$
+  $E = \textsc{lcs}_{\TBox}(C, D)$ is the \textbf{\textsc{LCS}} of
+  $C,D$ w.r.t $\TBox$
   if the properties
   \addtolength{\leftmargini}{1.5em}
   \begin{enumerate}
@@ -300,11 +311,113 @@ write $F \in \textsc{cs}_{\TBox}(C, D)$.\\\\
 Another concept which will be of importance is the \textit{role-depth
 bounded} \textsc{LCS} of $C,D$ w.r.t $\TBox$ (k-$\lcs{C}{D}$). We
 first define the role depth of a concept description $C$, $\textsc{rd}(C)$
-as the maximal existential quantifier nesting depth. If we let $C = D
+as the maximal existential quantifier nesting depth. For example, if
+we let $C = D
 \sqcap \exists{r}.D \sqcap \exists{r}.\exists{r}.D$, then
 $\textsc{rd}(C) = 2$. Using this, we can define k-$\lcs{C}{D}$ by modifying
 Definition \ref{def:lcs} to only allow for concepts $E,F$ s.t.
 $\textsc{rd}(E), \textsc{rd}(F) \leq k$.
+
+\subsection{A Characterization of Subsumption}
+% TODO: Some brief explanation of why we need canonical models and
+% simulation relations.
+
+\begin{definition}
+  \label{def:canonical}
+  Let $C$ be some concept and $\TBox$ a TBox. The \textbf{canonical model}
+  $\interpretation_{C, \TBox}$ of $C$ and $\TBox$ is defined as follows:
+  \addtolength{\leftmargini}{1.5em}
+  \begin{itemize}
+    \item[$\bullet $] $\interdomain{\intercanondef} = \{ d_{C} \}  \cup
+      \{  d_{C^{\prime}} \mid \exists{r}.C^{\prime} \in \textsc{sub}(C)
+      \cup \textsc{sub}(\TBox) \}$
+    \item[$\bullet $]  $A^{\intercanondef} = \{  d_{D} \mid D
+      \sqsubseteq_{\TBox} A \}$, for all $A \in N_{C}$
+    \item[$\bullet $]  $r^{\intercanondef{}} = \{  ( d_{D},
+        d_{D^{\prime}} ) \mid D \sqsubseteq_{\TBox}
+        \exists{r}.D^{\prime} \text{ for } \exists{r}.D^{\prime} \in
+        \textsc{sub}(\TBox) \text{ or } \exists{r}.D^{\prime} \text{ is a
+      conjunct in } D\}$,
+      for all $r \in N_{R}$
+  \end{itemize}
+\end{definition}
+
+\begin{definition}
+  \label{def:simulation}
+  Let $\interpretation_1$ and $\interpretation_2$ be interpretations.
+  $\mathcal{S} \subseteq
+  \interdomain{\interpretation_1} \times
+  \interdomain{\interpretation_2}$ is a \textsc{\textbf{simulation}}
+  from $\interpretation_1$ to $\interpretation_2$ if $\mathcal{S}$
+  fulfills the following two conditions:
+  \addtolength{\leftmargini}{1.5em}
+  \begin{itemize}
+    \item[$\bullet$] For all $A \in N_C$ and $(d, e) \in \mathcal{S}$
+      it must hold: if $d \in
+      A^{\interpretation_1}$, then $e \in A^{\interpretation_2}$.
+    \item[$\bullet$] For every $r \in N_R$ and  $(d, e) \in
+      \mathcal{S}$ it must hold: for each $(d, d^{\prime}) \in
+      r^{\interpretation_1}$, there must exist some $e^{\prime} \in
+      \interdomain{\interpretation_2}$ s.t. $(e, e^{\prime}) \in
+      r^{\interpretation_2}$ and $(d^{\prime}, e^{\prime}) \in \mathcal{S}$
+  \end{itemize}
+\end{definition}
+
+\begin{lemma}
+  Given a concept $C$ and some TBox $\TBox$, the following are true:
+  \addtolength{\leftmargini}{1.5em}
+  \begin{enumerate}
+    \item $\canonical{C}{\TBox}$ is a model of $T$.
+  \end{enumerate}
+\end{lemma}
+
+\section{Computing the LCS}
+
+Given two concepts $C,D$ and a TBox $\TBox$, there are many
+obstacles in coming up with a procedure to compute the $\lcs{C}{D}$.
+Looking back to Section
+\ref{sec:introduction}, it is clear that our set
+$\text{cs}_{\TBox}(C, D)$ is possibly infinite. It is therefore not
+clear where to start in our search for the \textsc{lcs}. And even with
+some set of candidates, showing that any such candidate $F$ is the
+$\lcs{C}{D}$ via Definition \ref{def:lcs} would cause any procedure
+to be non-terminating, given that you need to show $F$ is subsumed by every $E
+\in \text{cs}_{\TBox}(C, D)$. Finally, the \textsc{lcs} is not
+guaranteed to exist (see Section \ref{sec:introduction}). Because of
+this, any procedure exhaustively searching an infinite set of candidates
+would be non-terminating.  \\\\
+The authors in \cite{DBLP:conf/ijcai/ZarriessT13} show how these
+obstacles can be overcome.
+The paper solves the first challenge by using the product interpretation and
+characteristic concept to come up with an (infinite) set of
+candidate concepts
+for the \textsc{lcs}. The paper also devises a more efficient way of
+testing whether some concept is the \textsc{lcs} by characterizing
+it using simulation ($\lesssim$). Finally, to address the fact that
+the set of candidates is infinite and the \textsc{lcs} need not
+exist, the paper determines a bound $k$ on the depth of
+the \textsc{lcs}.
+
+\subsection{Determining LCS Candidates}
+To compute the \textsc{lcs} the authors of
+\cite{DBLP:conf/ijcai/ZarriessT13} first come up with a set
+of candidates characterized by their maximum role-depth. It will be
+shown later that the role-depth of the \textsc{lcs} can be bounded by
+some $k$, which makes this characterization quite useful. The following lemma
+shows us how to define these candidates.
+\begin{lemma}
+  \label{def:candidates}
+  Let $C,D$ be concepts, $\TBox$ a TBox, and $k \in \mathbb{N}$.
+  \addtolength{\leftmargini}{1.5em}
+  \begin{enumerate}
+    \item $\kcharproduct \in \commonsubdef$
+    \item For any $E$ s.t. $E \in \commonsubdef$ and $\textsl{rd}(E)
+      \leq k$, it holds that:\\ $\kcharproduct \sqsubseteq E$
+  \end{enumerate}
+\end{lemma}
+
+It should be clear from the second part of this lemma and by looking
+back at Section \ref{subsection:el} that $\kcharproduct$ is the k-$\lcs{C}{D}$
 
 %%
 %% Bibliography
