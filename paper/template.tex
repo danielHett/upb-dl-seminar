@@ -45,6 +45,7 @@ Germany}{dhetti2@campus.uni-paderborn.de}{}{}
 \newcommand{\interfunc}[1]{{#1}^{\interpretation{}}}
 \newcommand{\subsumes}[2]{#1 \sqsubseteq_{\TBox} #2 }
 \newcommand{\lcs}[2]{\text{lcs}_{\TBox}(#1, #2)}
+\newcommand{\lcsdef}{\text{lcs}_{\TBox}(C, D)}
 \newcommand{\subconcept}[1]{\textsc{sub}(#1)}
 \newcommand{\canonical}[2]{\interpretation_{#1, #2}}
 \newcommand{\simulates}[4]{(#1, #2) \lesssim (#3, #4) }
@@ -53,8 +54,10 @@ Germany}{dhetti2@campus.uni-paderborn.de}{}{}
 \newcommand{\tail}[1]{\textsc{tail}(#1)}
 \newcommand{\kchar}[3]{X^{#1}(#2, #3)}
 
-\newcommand{\productmodel}{\canonical{C}{\TBox} \times \canonical{D}{\TBox}}
-\newcommand{\kcharproduct}{\kchar{k}{\productmodel}{(d_C, d_D)}}
+\newcommand{\xmodel}[2]{#1 \times #2}
+\newcommand{\xmodelofcanon}[3]{\xmodel{\canonical{#1}{#3}}{\canonical{#2}{#3}}}
+\newcommand{\xmodelofcanondef}{\xmodelofcanon{C}{D}{\TBox}}
+\newcommand{\kcharproduct}{\kchar{k}{\xmodel}{(d_C, d_D)}}
 \newcommand{\extendedtree}{\hat{\mathcal{J}}^{k}_{(d_C, d_D)}}
 
 \newcommand{\commonsub}[3]{\text{cs}_{#1}(#2, #3)}
@@ -139,6 +142,7 @@ from Zarrieß and Turhan \cite{DBLP:conf/ijcai/ZarriessT13} which
 demonstrates that the \textsc{LCS} need not exist. We
 consider the following GCIs for an $\mathcal{EL}$-TBox, which we will
 call $\TBox_1$:
+\label{example:t1}
 \begin{align*}
   &\textsc{Penicillin} \sqsubseteq \textsc{Antibiotic} \sqcap
   \exists{\textsc{kills}}.\textsc{S-aureus},\\
@@ -167,13 +171,15 @@ Here we see that this chain contains common subsumers of \textsc{Penicillin} and
 \textsc{Carbapenem}, such as \textsc{Antibiotic}
 and $A \sqcap \exists{k}.B$. However, as seen in example, this chain
 can be extended ad infinitum, resulting
-in an (infinite) concept description subsuming both
+in an unbounded concept description subsuming both
 \textsc{Penicillin} and \textsc{Carbapenem}. Because this concept
 can't be expressed finitely, it also can't be our answer,
 leaving us with no \textsc{lcs} for
 \textsc{Penicillin} and \textsc{Carbapenem} w.r.t this TBox.\\\\
-With a few modifications to the TBox we can construct an \textsc{LCS} for the
-two concepts. We add the following GCIs to the TBox:
+With a few modifications to the TBox we can construct the \textsc{LCS} for the
+two concepts. We add the following GCIs to the TBox, which we will
+call $\TBox_2$:
+\label{example:t2}
 \begin{align*}
   &\textsc{Antibiotic} \sqsubseteq \exists{\textsc{kills}}.\textsc{Bacterium},\\
   &\textsc{Bacterium} \sqsubseteq
@@ -187,14 +193,15 @@ the \textsc{LCS} w.r.t to a general $\mathcal{EL}$-TBox, and if it does exist,
 how to compute it. To do this, we look at the results from the
 paper by Zarrieß and Turhan, which devises necessary
 and sufficient conditions for the \textsc{LCS} by showing its size
-must by polynomially bouded by the size of the input TBox. The paper
+must by polynomially bounded by the size of the input TBox. The paper
 also comes up with a decision procedure for the \textsc{LCS}'s existence and a
 method for computing the concept description of the \textsc{LCS},
 given that it exists.
 In this work we reference both the conference paper
 \cite{DBLP:conf/ijcai/ZarriessT13} and the full
 report \cite{technology2013most}.
-% This figure was generated with AI! Ask Anselm (1) if this is okay
+
+% AI was used to generate this figure. Ask Anselm (1) if this is okay
 % and (2) if it is, how I should declare.
 \begin{figure}[t]
   \centering
@@ -324,24 +331,97 @@ $\textsc{rd}(E), \textsc{rd}(F) \leq k$.
 
 \begin{definition}
   \label{def:canonical}
-  Let $C$ be some concept and $\TBox$ a TBox. The \textbf{canonical model}
+  Let $C$ be some concept and $\TBox$ a TBox. The
+  \textsc{\textbf{canonical model}}
   $\interpretation_{C, \TBox}$ of $C$ and $\TBox$ is defined as follows:
   \addtolength{\leftmargini}{1.5em}
   \begin{itemize}
-    \item[$\bullet $] $\interdomain{\intercanondef} = \{ d_{C} \}  \cup
+    \item[] $\interdomain{\intercanondef} = \{ d_{C} \}  \cup
       \{  d_{C^{\prime}} \mid \exists{r}.C^{\prime} \in \textsc{sub}(C)
       \cup \textsc{sub}(\TBox) \}$
-    \item[$\bullet $]  $A^{\intercanondef} = \{  d_{D} \mid D
+    \item[]  $A^{\intercanondef} = \{  d_{D} \mid D
       \sqsubseteq_{\TBox} A \}$, for all $A \in N_{C}$
-    \item[$\bullet $]  $r^{\intercanondef{}} = \{  ( d_{D},
+    \item[]  $r^{\intercanondef{}} = \{  ( d_{D},
         d_{D^{\prime}} ) \mid D \sqsubseteq_{\TBox}
         \exists{r}.D^{\prime} \text{ for } \exists{r}.D^{\prime} \in
         \textsc{sub}(\TBox) \text{ or } \exists{r}.D^{\prime} \text{ is a
       conjunct in } D\}$,
-      for all $r \in N_{R}$
+      for all $r \in N_{R}$\\
   \end{itemize}
 \end{definition}
+In \cref{fig:canonical-model} we build the canonical model of
+\textsc{Penicillin}
+and $\TBox_2$. Following the
+definition of $\interdomain{\intercanon{P}{T}}$, we create elements
+to represent every subconcept of \textsc{Penicillin} and $\TBox_2$.
+We create $d_P$ for \textsc{Penicillin} and $d_A$ for
+\textsc{Antibiotic}. We also define the concept and role extensions based on
+subsumption w.r.t $\TBox_2$. For example, in $\TBox_2$, we know that $P
+\sqsubseteq_{\TBox_2} P$ and $P \sqsubseteq_{\TBox_2} \exists{k}.B$,
+so we add $d_P$ to $\textsc{Penicillin}^{\intercanon{P}{T}}$ and a
+\textsc{kills} edge from \textsc{Penicillin} to \textsc{Bacterium}.
+From this definition, it should also be clear that $\intercanon{P}{T}
+= \intercanon{C}{T}$.
+% AI was used to help generate this figure.
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[
+      scale=0.6,
+      transform shape,
+      font=\sffamily\small,
+      ind/.style={circle, draw, inner sep=0pt, minimum size=9mm},
+      annoR/.style={anchor=west, align=left, inner sep=2pt},
+      annoL/.style={anchor=east, align=right, inner sep=2pt},
+      kills/.style={->, >=Stealth, thick, blue!60!black},
+      resistant/.style={->, >=Stealth, thick, red!65!black},
+    ]
+    \node[ind] (p) at (0,3)      {$d_P$};
+    \node[ind] (c) at (7,3)      {$d_C$};
+    \node[ind] (s) at (0,0)      {$d_S$};
+    \node[ind] (e) at (7,0)      {$d_E$};
+    \node[ind] (b) at (3.5,0)    {$d_B$};
+    \node[ind] (a) at (3.5,-2.6) {$d_A$};
 
+    \node[annoR, right=1.5mm of p]
+    {\emph{Penicillin}\\\emph{Antibiotic}};
+    \node[annoL, left=1.5mm of c]
+    {\emph{Carbapenem}\\\emph{Antibiotic}};
+    \node[annoL, left=1.5mm of s]
+    {\emph{S-aureus}\\\emph{Bacterium}};
+    \node[annoR, right=1.5mm of e]
+    {\emph{E-coli}\\\emph{Bacterium}};
+    \node[above=1mm of b, font=\sffamily\scriptsize]
+    {\emph{Bacterium}};
+    \node[below=1mm of a, font=\sffamily\scriptsize]
+    {\emph{Antibiotic}};
+
+    \draw[kills] (p) to[bend right=18] (s);
+    \draw[resistant] (s) to[bend right=18] (p);
+    \draw[kills] (c) to[bend right=18] (e);
+    \draw[resistant] (e) to[bend right=18] (c);
+
+    \draw[kills] (p) -- (b);
+    \draw[kills] (c) -- (b);
+    \draw[kills] (a) to[bend left=18] (b);
+
+    \draw[resistant] (s) -- (a);
+    \draw[resistant] (e) -- (a);
+    \draw[resistant] (b) to[bend left=18] (a);
+
+    \node[anchor=center] at (3.5,-4.15) {
+      \begin{tabular}{@{}c@{\hspace{1em}}l@{\hspace{2.5em}}%
+        c@{\hspace{1em}}l@{}}
+        \tikz[baseline=-0.5ex]{\draw[kills] (0,0) -- (0.7,0);}
+        & \textsc{kills}
+        & \tikz[baseline=-0.5ex]{\draw[resistant] (0,0) -- (0.7,0);}
+        & \textsc{resistantMutant}
+    \end{tabular}};
+  \end{tikzpicture}
+  \caption{The canonical model of both $\mathcal
+  I_{\textsc{P},\mathcal T_2}$ and $\mathcal I_{\textsc{C},\mathcal T_2}$.}
+  \label{fig:canonical-model}
+\end{figure}\\\\
+The next notion that we'll need is that of the \emph{simulation}.
 \begin{definition}
   \label{def:simulation}
   Let $\interpretation_1$ and $\interpretation_2$ be interpretations.
@@ -351,17 +431,80 @@ $\textsc{rd}(E), \textsc{rd}(F) \leq k$.
   from $\interpretation_1$ to $\interpretation_2$ if $\mathcal{S}$
   fulfills the following two conditions:
   \addtolength{\leftmargini}{1.5em}
-  \begin{itemize}
-    \item[$\bullet$] For all $A \in N_C$ and $(d, e) \in \mathcal{S}$
+  \begin{enumerate}
+    \item For all $A \in N_C$ and $(d, e) \in \mathcal{S}$
       it must hold: if $d \in
       A^{\interpretation_1}$, then $e \in A^{\interpretation_2}$.
-    \item[$\bullet$] For every $r \in N_R$ and  $(d, e) \in
+    \item For every $r \in N_R$ and  $(d, e) \in
       \mathcal{S}$ it must hold: for each $(d, d^{\prime}) \in
       r^{\interpretation_1}$, there must exist some $e^{\prime} \in
       \interdomain{\interpretation_2}$ s.t. $(e, e^{\prime}) \in
-      r^{\interpretation_2}$ and $(d^{\prime}, e^{\prime}) \in \mathcal{S}$
-  \end{itemize}
+      r^{\interpretation_2}$ and $(d^{\prime}, e^{\prime}) \in \mathcal{S}$\\
+  \end{enumerate}
 \end{definition}
+For every interpretation $\interpretation_1$ and $\interpretation_2$,
+$\mathcal{S} = \emptyset$ will always be a valid simulation. Given
+some $d \in \interdomain{\interpretation_1}$ and $e \in
+\interdomain{\interpretation_2}$, we can say $(\interpretation_2, e)$
+simulates $(\interpretation_1, d)$ (or $(\interpretation_1, d) \lesssim
+(\interpretation_2, e)$) iff there exists some $\mathcal{S}
+\neq \emptyset$ s.t. $(d,e) \in \mathcal{S}$. The idea of
+\emph{simulation-equivalence} ($\simeq$) requires both $(\interpretation_2, e)$
+to simulate $(\interpretation_1, d)$ and $(\interpretation_1, d)$
+to simulate $(\interpretation_2, e)$. We turn to a small example in
+\cref{fig:simulation}. We can define $\mathcal{S}_1 = \{ (a, a^{\prime}),
+(b_1, b^{\prime}), (b_2, b^{\prime}) \}$, which is a simulation for
+$\interpretation_1$
+and $\interpretation_2$. Because $(a, a^{\prime}) \in \mathcal{S}_1$, we know
+that $(\interpretation_1, a) \lesssim (\interpretation_2,
+a^{\prime})$. But, $(\interpretation_1, a) \simeq (\interpretation_2,
+a^{\prime})$ can't hold, because $(\interpretation_1,
+a)$ can't simulate $(\interpretation_2,
+a^{\prime})$. Any simulation $\mathcal{S}_2 \subseteq
+\interdomain{\interpretation_2} \times
+\interdomain{\interpretation_1}$ which contains the element
+$(a^{\prime}, a)$ will inevitably need some other element $(c^{\prime}, x) \in
+\interdomain{\interpretation_2} \times
+\interdomain{\interpretation_1}$ s.t. $x \in C^{\interpretation_1}$.
+Obviously, $\interpretation_1$ has no such elements.\\\\
+With the canonical % TODO: Work ended hier.
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[
+      scale=0.6,
+      transform shape,
+      font=\sffamily\small,
+      ind/.style={circle, draw, inner sep=0pt, minimum size=8mm},
+      rel/.style={->, >=Stealth, thick},
+      concept/.style={font=\scriptsize\sffamily}
+    ]
+    % Interpretation I_1
+    \begin{scope}
+      \node[ind, label={[concept]above:$A$}] (a1) at (0,1.7) {$a$};
+      \node[ind, label={[concept]below:$B$}] (b11) at (-1.3,0) {$b_1$};
+      \node[ind, label={[concept]below:$B$}] (b12) at (1.3,0) {$b_2$};
+
+      \draw[rel] (a1) -- node[midway, left] {$r$} (b11);
+      \draw[rel] (a1) -- node[midway, right] {$r$} (b12);
+
+      \node[font=\normalsize] at (0,-1.55) {$\mathcal I_1$};
+    \end{scope}
+
+    % Interpretation I_2
+    \begin{scope}[xshift=5.2cm]
+      \node[ind, label={[concept]above:$A$}] (a2) at (0,0.85) {$a^{\prime}$};
+      \node[ind, label={[concept]above:$B$}] (b2) at (2.5,0.85) {$b^{\prime}$};
+      \node[ind, label={[concept]above:$C$}] (c2) at (5,0.85) {$c^{\prime}$};
+
+      \draw[rel] (a2) -- node[midway, above] {$r$} (b2);
+      \draw[rel] (b2) -- node[midway, above] {$r$} (c2);
+
+      \node[font=\normalsize] at (1.4,-1.55) {$\mathcal I_2$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Two example interpretations.}
+  \label{fig:simulation}
+\end{figure}
 
 \begin{lemma}
   Given a concept $C$ and some TBox $\TBox$, the following are true:
@@ -371,26 +514,67 @@ $\textsc{rd}(E), \textsc{rd}(F) \leq k$.
   \end{enumerate}
 \end{lemma}
 
+\begin{definition}
+  \label{def:xmodel}
+  Let $\mathcal{I}$ and $\mathcal{J}$ be interpretations. The
+  \textsc{\textbf{product interpretation}} $\xmodel{\mathcal{I}}{\mathcal{J}}$
+  is defined as
+  \addtolength{\leftmargini}{1.5em}
+  \begin{itemize}
+    \item[] $\interdomain{\xmodel{\mathcal{I}}{\mathcal{J}}} =
+      \interdomain{\mathcal{I}} \times
+      \interdomain{\mathcal{J}}$
+    \item[] $A^{\xmodel{\mathcal{I}}{\mathcal{J}}} = \{ (d, e) \in
+        \interdomain{\xmodel{\mathcal{I}}{\mathcal{J}}} \mid d \in
+      A^{\mathcal{I}} \wedge e \in A^{\mathcal{J}} \}$, for all $A \in N_{C}$
+    \item[]  $r^{\xmodel{\mathcal{I}}{\mathcal{J}}} = \{ ((d, e), (f, g)) \in
+        \interdomain{\xmodel{\mathcal{I}}{\mathcal{J}}} \times
+        \interdomain{\xmodel{\mathcal{I}}{\mathcal{J}}} \mid (d, f) \in
+        r^{\xmodel{\mathcal{I}}{\mathcal{J}}} \wedge (e, g) \in
+      r^{\xmodel{\mathcal{I}}{\mathcal{J}}} \}$, for all $r \in N_{R}$\\
+  \end{itemize}
+\end{definition}
+With this, we are able to take concepts $C,D$ and define a product
+interpretation $\xmodel{\canonical{C}{T}}{\canonical{D}{T}}$ with
+their canonical models. Such interpretations have the important
+property of capturing concept commonalities. \cref{lemma:commonalities}
+from \cite{technology2013most} illustrates this.
+\begin{lemma}
+  \label{lemma:commonalities}
+  Given some TBox $\TBox$ and concepts $C,D$, we let
+  $\xmodel{\canonical{C}{T}}{\canonical{D}{T}}$ be the product of
+  canonical models. For some $(d_G, d_H) \in
+  \interdomain{\xmodel{\canonical{C}{T}}{\canonical{D}{T}}}$ and
+  concept $N$. $(d_C, d_D) \in
+  N^{\xmodel{\canonical{C}{T}}{\canonical{D}{T}}} \text{ iff } C
+  \sqsubseteq_{\TBox} N \text{ and } D \sqsubseteq_{\TBox} N$
+\end{lemma}
+
+% TODO: Write something here.
+
+% Following
+%
+%
+%
+
 \section{Computing the LCS}
 
 Given two concepts $C,D$ and a TBox $\TBox$, there are many
 obstacles in coming up with a procedure to compute the $\lcs{C}{D}$.
-Looking back to Section
-\ref{sec:introduction}, it is clear that our set
+Looking back to \cref{sec:introduction}, it is clear that our set
 $\text{cs}_{\TBox}(C, D)$ is possibly infinite. It is therefore not
-clear where to start in our search for the \textsc{lcs}. And even with
+clear where to start in our search for the \textsc{lcs}. Even with
 some set of candidates, showing that any such candidate $F$ is the
-$\lcs{C}{D}$ via Definition \ref{def:lcs} would cause any procedure
+$\lcs{C}{D}$ via \cref{def:lcs} would cause any procedure
 to be non-terminating, given that you need to show $F$ is subsumed by every $E
 \in \text{cs}_{\TBox}(C, D)$. Finally, the \textsc{lcs} is not
 guaranteed to exist (see Section \ref{sec:introduction}). Because of
 this, any procedure exhaustively searching an infinite set of candidates
 would be non-terminating.  \\\\
-The authors in \cite{DBLP:conf/ijcai/ZarriessT13} show how these
+\cite{DBLP:conf/ijcai/ZarriessT13} shows how these
 obstacles can be overcome.
 The paper solves the first challenge by using the product interpretation and
-characteristic concept to come up with an (infinite) set of
-candidate concepts
+characteristic concept to come up with a characterization of candidate concepts
 for the \textsc{lcs}. The paper also devises a more efficient way of
 testing whether some concept is the \textsc{lcs} by characterizing
 it using simulation ($\lesssim$). Finally, to address the fact that
@@ -401,10 +585,10 @@ the \textsc{lcs}.
 \subsection{Determining LCS Candidates}
 To compute the \textsc{lcs} the authors of
 \cite{DBLP:conf/ijcai/ZarriessT13} first come up with a set
-of candidates characterized by their maximum role-depth. It will be
-shown later that the role-depth of the \textsc{lcs} can be bounded by
-some $k$, which makes this characterization quite useful. The following lemma
-shows us how to define these candidates.
+of candidates. A good contender is the k-$\lcs{C}{D}$, introduced in
+section \cref{subsection:el} as the most specific concept with a bounded
+role depth $k$. The following lemma provides us a concrete
+representation of the k-$\lcs{C}{D}$.\\
 \begin{lemma}
   \label{def:candidates}
   Let $C,D$ be concepts, $\TBox$ a TBox, and $k \in \mathbb{N}$.
@@ -412,13 +596,54 @@ shows us how to define these candidates.
   \begin{enumerate}
     \item $\kcharproduct \in \commonsubdef$
     \item For any $E$ s.t. $E \in \commonsubdef$ and $\textsl{rd}(E)
-      \leq k$, it holds that:\\ $\kcharproduct \sqsubseteq E$
+      \leq k$, it holds that:\\ $\kcharproduct \sqsubseteq E$\\
   \end{enumerate}
 \end{lemma}
+Knowing that $\kcharproduct$ subsumes any common subsumer with a role
+depth at most $k$, it should be clear that $\kcharproduct$ is the
+k-$\lcs{C}{D}$. With a way to
+explicitly compute the k-$\lcs{C}{D}$, we can now introduce a naive
+procedure for computing the \textsc{lcs} from
+\cite{DBLP:conf/ijcai/ZarriessT13}: \texttt{find some $k \in
+  \mathbb{N}$, such that, for every
+  $l \in \mathbb{N}$, the $k\texttt{-}\lcs{C}{D} \sqsubseteq
+l\texttt{-}\lcs{C}{D}$}. Although such a procedure is correct, it may
+never terminate.\\\\
+If we had a way to determine if any given concept was the
+\textsc{lcs}, we could improve on this naive procedure. The authors
+come up with such a test using the product interpretation
+$\xmodelofcanondef$. The intuition comes from the fact that this
+interpretation represents the
+commonalities between the two concepts
+$C$ and $D$. With this the authors demonstrate that, given some
+candidate $E$, if we can show
+$E$'s canonical model is simulation equivalent to $\xmodelofcanondef$,
+then we've also shown $E$ is the k-$\lcs{C}{D}$. The following lemma
+formalizes this, with a corresponding proof in
+\cite{technology2013most}.\\
+\begin{lemma}
+  \label{def:test-lcs}
+  Let $E$ be a concept. $E \equiv_{\TBox} \lcsdef$ iff
+  $(\xmodelofcanondef, (d_C, d_D)) \simeq (\interpretation_{E, \TBox}, d_E)$.\\
+\end{lemma}
+% Question: Why do we just check simulation one way?
+With this lemma, the authors refine the  previous naive procedure as
+follows: \texttt{find some $k \in
+  \mathbb{N}$ such that the canonical model of $\kcharproduct$
+  simulates $(\xmodelofcanondef, (d_C,
+d_D))$}. It is clear that our refined procedure is
+still non-terminating in the case where the \textsc{lcs} does not
+exist. In order for this algorithm to terminate, we need to know when
+to stop in the case where there is no \textsc{lcs}. For this, we find
+some finite bound on the possible role depth of our \textsc{lcs}.
 
-It should be clear from the second part of this lemma and by looking
-back at Section \ref{subsection:el} that $\kcharproduct$ is the k-$\lcs{C}{D}$
+\subsection{Putting a Bound on $k$}
 
+% TODO: Can I reference some of the lemmas from the paper to make this
+% explanation better?
+
+% Show that ≃ between canonical models of C and D shows C ≡ D.
+% Which lemma helps to show that the product model captures all commonalities?
 %%
 %% Bibliography
 %%
