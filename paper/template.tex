@@ -439,10 +439,11 @@ The next notion that we'll need is that of the \emph{simulation}.
       \mathcal{S}$ it must hold: for each $(d, d^{\prime}) \in
       r^{\interpretation_1}$, there must exist some $e^{\prime} \in
       \interdomain{\interpretation_2}$ s.t. $(e, e^{\prime}) \in
-      r^{\interpretation_2}$ and $(d^{\prime}, e^{\prime}) \in \mathcal{S}$\\
+      r^{\interpretation_2}$ and $(d^{\prime}, e^{\prime}) \in \mathcal{S}$
   \end{enumerate}
 \end{definition}
-For every interpretation $\interpretation_1$ and $\interpretation_2$,
+\medskip We see from the definition that, for every interpretation
+$\interpretation_1$ and $\interpretation_2$,
 $\mathcal{S} = \emptyset$ will always be a valid simulation. Given
 some $d \in \interdomain{\interpretation_1}$ and $e \in
 \interdomain{\interpretation_2}$, we can say $(\interpretation_2, e)$
@@ -466,8 +467,7 @@ a^{\prime})$. Any simulation $\mathcal{S}_2 \subseteq
 $(a^{\prime}, a)$ will inevitably need some other element $(c^{\prime}, x) \in
 \interdomain{\interpretation_2} \times
 \interdomain{\interpretation_1}$ s.t. $x \in C^{\interpretation_1}$.
-Obviously, $\interpretation_1$ has no such elements.\\\\
-With the canonical % TODO: Work ended hier.
+Obviously, $\interpretation_1$ has no such elements.\\
 \begin{figure}[t]
   \centering
   \begin{tikzpicture}[
@@ -499,21 +499,27 @@ With the canonical % TODO: Work ended hier.
       \draw[rel] (a2) -- node[midway, above] {$r$} (b2);
       \draw[rel] (b2) -- node[midway, above] {$r$} (c2);
 
-      \node[font=\normalsize] at (1.4,-1.55) {$\mathcal I_2$};
+      \node[font=\normalsize] at (2.5,-1.55) {$\mathcal I_2$};
     \end{scope}
   \end{tikzpicture}
   \caption{Two example interpretations.}
   \label{fig:simulation}
-\end{figure}
-
+\end{figure}\\
+With the idea of both the canonical model and simulation in
+hand, we can introduce the following characterization of subsumption
+shown in \cite{DBLP:journals/jsc/LutzW10}.
 \begin{lemma}
-  Given a concept $C$ and some TBox $\TBox$, the following are true:
+  \label{lemma:subsumption_characterization}
+  Given concepts $C,D$ and some TBox $\TBox$, the following conditions
+  are equivalent:
   \addtolength{\leftmargini}{1.5em}
   \begin{enumerate}
-    \item $\canonical{C}{\TBox}$ is a model of $T$.
+    \item $C \sqsubseteq_{\TBox} D$
+    \item $d_C \in D^{\canonical{C}{\TBox}}$
+    \item $(\canonical{D}{\TBox}, d_D) \lesssim (\canonical{C}{\TBox}, d_C)$\\
   \end{enumerate}
 \end{lemma}
-
+[TODO: Write something here.]
 \begin{definition}
   \label{def:xmodel}
   Let $\mathcal{I}$ and $\mathcal{J}$ be interpretations. The
@@ -537,8 +543,8 @@ With the canonical % TODO: Work ended hier.
 With this, we are able to take concepts $C,D$ and define a product
 interpretation $\xmodel{\canonical{C}{T}}{\canonical{D}{T}}$ with
 their canonical models. Such interpretations have the important
-property of capturing concept commonalities. \cref{lemma:commonalities}
-from \cite{technology2013most} illustrates this.
+property of capturing commonalities between $C$ and $D$.
+\cref{lemma:commonalities} from \cite{technology2013most} illustrates this.
 \begin{lemma}
   \label{lemma:commonalities}
   Given some TBox $\TBox$ and concepts $C,D$, we let
@@ -549,6 +555,14 @@ from \cite{technology2013most} illustrates this.
   N^{\xmodel{\canonical{C}{T}}{\canonical{D}{T}}} \text{ iff } C
   \sqsubseteq_{\TBox} N \text{ and } D \sqsubseteq_{\TBox} N$
 \end{lemma}
+\begin{proof}
+  We know that $(d_C, d_D) \in
+  N^{\xmodel{\canonical{C}{T}}{\canonical{D}{T}}}$. From
+  \cref{def:xmodel}, it follows that $d_C \in N^{\canonical{C}{T}}$ and
+  $d_D \in N^{\canonical{D}{T}}$. By applying
+  \cref{lemma:subsumption_characterization} we get that $C
+  \sqsubseteq_{\TBox} N \text{ and } D \sqsubseteq_{\TBox} N$
+\end{proof}
 
 % TODO: Write something here.
 
